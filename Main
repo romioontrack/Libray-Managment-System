@@ -1,0 +1,109 @@
+package com.nit.elevate;
+
+import java.util.ArrayList;
+
+class User {
+    private String name;
+    private int userId;
+
+    public User(int userId, String name) {
+        this.userId = userId;
+        this.name = name;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getUserId() {
+        return userId;
+    }
+}
+
+class Library {
+    // Inner Book class
+    class Book {
+        String title;
+        String author;
+        boolean isIssued;
+
+        Book(String title, String author) {
+            this.title = title;
+            this.author = author;
+            this.isIssued = false;
+        }
+    }
+
+    private ArrayList<Book> books = new ArrayList<>();
+
+    // Add a new book
+    public void addBook(String title, String author) {
+        books.add(new Book(title, author));
+        System.out.println("Book added: " + title);
+    }
+
+    // Show all books
+    public void showBooks() {
+        for (Book b : books) {
+            System.out.println("Title: " + b.title + ", Author: " + b.author + ", Issued: " + b.isIssued);
+        }
+    }
+
+    // Issue a book
+    public void issueBook(String title, User user) {
+        for (Book b : books) {
+            if (b.title.equalsIgnoreCase(title)) {
+                if (!b.isIssued) {
+                    b.isIssued = true;
+                    System.out.println("Book '" + title + "' issued to " + user.getName());
+                } else {
+                    System.out.println("Book '" + title + "' is already issued.");
+                }
+                return;
+            }
+        }
+        System.out.println("Book '" + title + "' not found.");
+    }
+
+    // Return a book
+    public void returnBook(String title, User user) {
+        for (Book b : books) {
+            if (b.title.equalsIgnoreCase(title)) {
+                if (b.isIssued) {
+                    b.isIssued = false;
+                    System.out.println("Book '" + title + "' returned by " + user.getName());
+                } else {
+                    System.out.println("Book '" + title + "' was not issued.");
+                }
+                return;
+            }
+        }
+        System.out.println("Book '" + title + "' not found.");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Library library = new Library();
+        User u1 = new User(101, "Shashi");
+
+        library.addBook("Java Basics", "James Gosling");
+        library.addBook("Python Guide", "Guido van Rossum");
+
+        System.out.println("\nAvailable Books:");
+        library.showBooks();
+
+        System.out.println("\nIssuing book:");
+        library.issueBook("Java Basics", u1);
+
+        System.out.println("\nTrying to issue same book again:");
+        library.issueBook("Java Basics", u1);
+
+        System.out.println("\nReturning book:");
+        library.returnBook("Java Basics", u1);
+
+        System.out.println("\nAfter return:");
+        library.showBooks();
+    }
+}
+
